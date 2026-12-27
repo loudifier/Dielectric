@@ -12,9 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -45,7 +45,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -l Dielectric-fonts.zip
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: fonts
           path: Dielectric-fonts.zip
@@ -58,11 +58,11 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: fonts
 
       - name: Upload to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" Dielectric-fonts.zip --clobber
+        run: gh release upload "$GITHUB_REF_NAME" Dielectric-fonts.zip --clobber --repo "$GITHUB_REPOSITORY"
