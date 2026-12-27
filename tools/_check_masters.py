@@ -10,7 +10,7 @@ import kicad_input as ki
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-PATH = r"build\Dielectric[wght].ttf"
+PATH = r"build/Dielectric[wght].ttf"
 INFO = json.load(open("build/build-info.json", encoding="utf-8"))
 MASTERS = INFO["masters"]
 # stroke the truth with the same arc resolution the shipped caps use, so the

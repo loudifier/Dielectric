@@ -7,7 +7,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.recordingPen import RecordingPen
 
-VF = r"build\Dielectric[wght].ttf"
+VF = r"build/Dielectric[wght].ttf"
 
 
 def glyph_polys(font, gname):

@@ -7,8 +7,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
-VF = r"build\Dielectric[wght].ttf"
-OUT = r"build\preview\vf-sample.svg"
+VF = r"build/Dielectric[wght].ttf"
+OUT = r"build/preview/vf-sample.svg"
 WEIGHTS = [100, 250, 400]
 TEXT = "DIELECTRIC 0123"
 UPM = 2048

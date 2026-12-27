@@ -7,8 +7,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from shapely.geometry import Polygon
 
-PATH = r"build\Dielectric[wght].ttf"
-DS = r"build\Dielectric.designspace"
+PATH = r"build/Dielectric[wght].ttf"
+DS = r"build/Dielectric.designspace"
 MASTERS = sorted(int(s.location["Weight"]) for s in
                  DesignSpaceDocument.fromfile(DS).sources)
 # weights away from the masters: what interpolation (not the masters) delivers

@@ -21,7 +21,7 @@ from shapely.geometry import Point, Polygon
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-PATH = r"build\Dielectric[wght].ttf"
+PATH = r"build/Dielectric[wght].ttf"
 INFO = json.load(open("build/build-info.json", encoding="utf-8"))
 CAP = INFO["cap_points"]
 MASTERS = INFO["masters"]

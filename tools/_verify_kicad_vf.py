@@ -1,4 +1,8 @@
-"""Verify the KiCad-built VF against the reference TTF + GF Latin Core."""
+"""Verify the KiCad-built VF: metrics, GF Latin Core coverage, STAT, capsules.
+
+The original design's metrics are baked in as assertions (e.g. 'A' at wght 400
+is (79, 0, 866, 1575), advance 945), so no reference font file is needed.
+"""
 import json
 import sys
 
@@ -8,8 +12,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 from gf_core import gf_latin_core_codepoints
 
 INFO = json.load(open("build/build-info.json", encoding="utf-8"))
-vf = TTFont(r"build\Dielectric[wght].ttf")
-ref = TTFont("Dielectric-Regular.ttf")
+vf = TTFont(r"build/Dielectric[wght].ttf")
 glyphs = vf.getGlyphOrder()
 cmap = vf.getBestCmap()
 print(f"VF glyphs: {len(glyphs)}  (expect 129 = .notdef + 128 GF-covered)")
@@ -23,7 +26,7 @@ _FONTS = {}
 
 def font_at(wght):
     if wght not in _FONTS:
-        t = TTFont(r"build\Dielectric[wght].ttf")
+        t = TTFont(r"build/Dielectric[wght].ttf")
         instantiateVariableFont(t, {"wght": wght}, inplace=True)
         _FONTS[wght] = t
     return _FONTS[wght]
@@ -53,8 +56,6 @@ def bounds_at(wght, name):
 
 for name in ("A", "H", "a", "r", "z", "at", "AE"):
     print(f"  {name:3s} wght400={bounds_at(400, name)}  wght100={bounds_at(100, name)}")
-
-print(f"ref 'A' bounds: {ref['glyf']['A'].xMin, ref['glyf']['A'].yMin, ref['glyf']['A'].xMax, ref['glyf']['A'].yMax} adv={ref['hmtx']['A'][0]}")
 
 gf = gf_latin_core_codepoints()
 covered = sorted(cp for cp in gf if cp in cmap)
