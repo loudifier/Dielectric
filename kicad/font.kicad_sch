@@ -1,0 +1,35 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "31990c3c-d7d5-477c-9a7d-a22cb53e81d3")
+	(paper "A3")
+	(title_block
+		(title "Dielectric - GF Latin Core coverage sheet")
+	)
+	(lib_symbols)
+	(text_box "U+0020  !\"#$%&'()*+,-./\\nU+0030 0123456789:;<=>?\\nU+0040 @ABCDEFGHIJKLMNO\\nU+0050 PQRSTUVWXYZ[\\]^_\\nU+0060 `abcdefghijklmno\\nU+0070 pqrstuvwxyz{|}~ \\nU+00A1 ¡¢£¥§¨©ª«®¯°´¶·¸\\nU+00BA º»¿ÀÁÂÃÄÅÆÇÈÉÊË˚"
+		(at 35.56 33.02 0)
+		(size 420.0 297.0)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 5.08 5.08)
+			)
+			(justify left top)
+		)
+		(uuid "af5e457d-475d-446e-bb42-23c6b857726c")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

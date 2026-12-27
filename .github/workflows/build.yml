@@ -1,0 +1,68 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install fontmake shapely
+
+      - name: Build variable font
+        run: python tools/skelfont.py --kicad kicad --build
+
+      - name: Verify
+        run: |
+          python tools/_verify_kicad_vf.py
+          python tools/_check_capsules.py
+          python tools/_check_masters.py
+          python tools/_sweep_weights.py
+          python tools/_check_interpolation.py
+
+      - name: Stage release bundle (variable font + statics + license)
+        run: python tools/build_release.py
+
+      - name: Check statics (names, weight class, no fvar)
+        run: python tools/_check_statics.py
+
+      - name: Zip bundle
+        run: |
+          cd build/dist
+          zip -q -r "$GITHUB_WORKSPACE/Dielectric-fonts.zip" .
+          cd "$GITHUB_WORKSPACE"
+          unzip -l Dielectric-fonts.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fonts
+          path: Dielectric-fonts.zip
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fonts
+
+      - name: Upload to GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" Dielectric-fonts.zip --clobber
